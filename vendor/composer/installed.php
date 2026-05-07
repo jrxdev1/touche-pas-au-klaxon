@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'jessica/touche-pas-au-klaxon',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '0fb0fff6f51492271f5160169344d3146100df5e',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'jessica/touche-pas-au-klaxon' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '0fb0fff6f51492271f5160169344d3146100df5e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -65,9 +65,9 @@
             'dev_requirement' => true,
         ),
         'phpstan/phpstan' => array(
-            'pretty_version' => '2.1.50',
-            'version' => '2.1.50.0',
-            'reference' => 'd452086fb4cf648c6b2d8cf3b639351f79e4f3e2',
+            'pretty_version' => '2.1.54',
+            'version' => '2.1.54.0',
+            'reference' => '8be50c3992107dc837b17da4d140fbbdf9a5c5bd',
             'type' => 'library',
             'install_path' => __DIR__ . '/../phpstan/phpstan',
             'aliases' => array(),

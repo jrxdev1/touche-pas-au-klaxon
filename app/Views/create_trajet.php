@@ -11,6 +11,11 @@
     <div class="container mt-5">
     <h2>Créer un trajet</h2>
 
+    <?php
+    $agences = $agences ?? [];
+    $user = $user ?? [];
+    ?>
+
     <form method="POST" action="/touche_pas_au_klaxon/public/create-trajet-post">
 
         <!-- Départ -->
@@ -54,6 +59,24 @@
             <input type="number" name="places" class="form-control" required>
         </div>
 
+        <!-- Informations non modifiables sur le conducteur -->
+        <div>
+            <h3>Conducteur</h3>
+            <div class="mb-3">
+                <label>Nom</label>
+                <input type="text" class="form-control" value="<?= htmlspecialchars($user['prenom'] . ' ' . $user['nom']) ?>" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="text" class="form-control" value="<?= htmlspecialchars($user['email']) ?>" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label>Téléphone</label>
+                <input type="text" class="form-control" value="<?= htmlspecialchars($user['telephone']) ?>" disabled>
+            </div>
+        </div>
         <button class="btn btn-primary">Créer</button>
     </form>
 </div>

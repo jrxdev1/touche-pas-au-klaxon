@@ -11,7 +11,8 @@
 <div class="container mt-5">
 
     <h1 class="mb-4">Trajets disponibles</h1>
-
+    
+    <?php $trajets = $trajets ?? []; ?>
     <?php foreach ($trajets as $trajet): ?>
 
         <div class="card mb-3 p-3">
@@ -22,11 +23,14 @@
 
             <p>
                 Départ : <?= $trajet['date_depart'] ?><br>
+                Arrivée : <?= $trajet['date_arrivee'] ?><br>
                 Places restantes : <?= $trajet['places_libres'] ?>
             </p>
+            <?php if (isset($_SESSION['user'])): ?>
             <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modal<?= $trajet['id'] ?>">
                 Détails
             </button>
+            <?php endif; ?>
         
             <div class="modal fade" id="modal<?= $trajet['id'] ?>" tabindex="-1">
                 <div class="modal-dialog">

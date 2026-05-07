@@ -4,6 +4,7 @@
 <div class="container mt-5">
     <h2>Modifier agence</h2>
 
+    <?php $agence = $agence ?? null; ?>
     <form method="POST" action="/touche_pas_au_klaxon/public/admin/agence-update">
         <input type="hidden" name="id" value="<?= $agence['id'] ?>">
         <input type="text" name="nom" class="form-control mb-3" value="<?= htmlspecialchars($agence['nom_ville']) ?>">

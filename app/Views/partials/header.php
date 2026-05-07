@@ -55,4 +55,15 @@ $user = $_SESSION['user'] ?? null;
     <a href="/touche_pas_au_klaxon/public/admin" class="btn btn-warning btn-sm">
         Admin
     </a>
+    <a href="/touche_pas_au_klaxon/public/admin/users" class="btn btn-warning btn-sm">
+        Utilisateurs
+    </a>
+
+    <a href="/touche_pas_au_klaxon/public/admin/agences" class="btn btn-warning btn-sm">
+        Agences
+    </a>
+
+    <a href="/touche_pas_au_klaxon/public/admin/trajets" class="btn btn-warning btn-sm">
+        Trajets
+    </a>
 <?php endif; ?>
