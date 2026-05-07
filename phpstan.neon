@@ -1,0 +1,8 @@
+parameters:
+    level: 3
+
+    paths:
+        - app
+
+    bootstrapFiles:
+        - config/Database.php

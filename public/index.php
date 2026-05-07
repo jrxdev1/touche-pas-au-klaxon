@@ -8,6 +8,10 @@ require_once '../app/Controllers/AuthController.php';
 require_once '../app/Controllers/TrajetController.php';
 require_once '../app/Controllers/AdminController.php';
 
+/**
+ * Gère le routage des requetes vers les bons controleurs.
+ */
+
 if ($uri === '/touche_pas_au_klaxon/public/' || $uri === '/touche_pas_au_klaxon/public') {
     $controller = new HomeController();
     $controller->index();
@@ -50,6 +54,18 @@ elseif ($uri === '/touche_pas_au_klaxon/public/update-trajet' && $_SERVER['REQUE
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin') {
     (new AdminController())->dashboard();
+}
+
+elseif ($uri === '/touche_pas_au_klaxon/public/admin/users') {
+    (new AdminController())->users();
+}
+
+elseif ($uri === '/touche_pas_au_klaxon/public/admin/agences') {
+    (new AdminController())->agences();
+}
+
+elseif ($uri === '/touche_pas_au_klaxon/public/admin/trajets') {
+    (new AdminController())->trajets();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agence-create') {

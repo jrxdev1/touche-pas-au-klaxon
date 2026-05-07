@@ -3,7 +3,7 @@
 // Se connecter à la base de données
 
 
-function getPDO() {
+function getPDO(): PDO {
     try {
         $pdo = new PDO(
             'mysql:host=localhost;dbname=touche_pas_au_klaxon;charset=utf8mb4',

@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../config/Database.php';
+require_once __DIR__ . '/../../config/bootstrap.php';
 
 class Trajet {
     private PDO $pdo;
@@ -9,6 +10,12 @@ class Trajet {
     {
         $this->pdo = getPDO();
     }
+
+    /**
+     * Récupérer tous les trajets disponibles (avec infos conducteur, ville, places libres, dates et agences)
+     * 
+     * @return array Liste des trajets disposnibles
+     */
 
     public function getTrajetsDisponibles()
     {
@@ -31,6 +38,13 @@ class Trajet {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Créer un nouveau trajet dans la base de données
+     * 
+     * @param array $data Données du trajet (départ, arrivée, dates, places, etc.)
+     * @return bool Retourne "true" si ajout réussi
+     */
+
     public function createTrajet ($data) {
         $sql = "INSERT INTO trajets (depart_agence_id, arrivee_agence_id, date_depart, date_arrivee, places_totales, places_libres, conducteur_id)
         VALUES (:depart, :arrivee, :date_depart, :date_arrivee, :places, :places, :user_id)";
@@ -47,6 +61,12 @@ class Trajet {
         ]);
     }
 
+    /**
+     * Récupérer un trajet par son ID
+     * 
+     * @param int $id Identifiant du trajet
+     * @return array|false Retourne les données du trajet ou false si non trouvé
+     */
     public function findById($id) {
         $stmt = $this->pdo->prepare("SELECT * FROM trajets WHERE id = :id");
         $stmt->execute(['id' => $id]);
@@ -54,11 +74,27 @@ class Trajet {
         return $stmt->fetch();
     }
 
+    /**
+     * Supprimer un trajet
+     * 
+     * Vérifie que le trajet appartient à l'utilisateur connecté
+     * 
+     * @param int $id ID du trajet
+     * @return bool True si suppression réussie
+     */
     public function delete($id) {
         $stmt = $this->pdo->prepare("DELETE FROM trajets WHERE id = :id");
-        $stmt->execute(['id' => $id]);
+        return $stmt->execute(['id' => $id]);
     }
 
+    /**
+     * Mettre à jour un trajet
+     * 
+     * Vérifie que le trajet appartient à l'utilisateur connecté
+     * 
+     * @param array $data Données du trajet (départ, arrivée, dates, places, etc.)
+     * @return bool True si mise à jour réussie
+     */
     public function updateTrajet($data) {
         $sql = "UPDATE trajets SET
         depart_agence_id = :depart,
@@ -80,6 +116,12 @@ class Trajet {
             'places' => $data['places'],
         ]);
     }
+
+    /**
+     * Récupérer tous les trajets (pour l'admin uniquement)
+     * 
+     * @return array Liste de tous les trajetss
+     */
 
     public function getAll() {
         

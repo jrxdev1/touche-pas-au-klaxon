@@ -5,6 +5,13 @@ require_once __DIR__ . '/../Models/Trajet.php';
 
 class TrajetController {
 
+    /**
+     * Affiche le formulaire de création de trajet
+     * 
+     * Vérifie que l'utilisateur est connecté
+     * 
+     * @return void
+     */
     public function createForm()
     {
         session_start();
@@ -20,6 +27,13 @@ class TrajetController {
         require __DIR__ . '/../Views/create_trajet.php';
     }
 
+    /**
+     * Enregistre un nouveau trajet dans la base de données
+     * 
+     * Vérifie que l'utilisateur est connecté
+     * 
+     * @return void
+     */
     public function store () {
 
         session_start();
@@ -64,7 +78,13 @@ class TrajetController {
         exit;
     }
 
-    //Supprimer
+    /**
+     * Supprime un trajet de la BDD
+     * 
+     * Vérifie que l'utilisateur est connecté
+     * 
+     * @return void
+     */
     public function delete() {
 
         session_start();
@@ -96,7 +116,13 @@ class TrajetController {
         exit;
     }
 
-    //Modifier
+    /**
+     * Affiche le formulaire de modification de trajet
+     * 
+     * Vérifie que l'utilisateur est connecté et qu'il est le conducteur du trajet
+     * 
+     * @return void
+     */
     public function editForm() {
 
         session_start();
@@ -123,6 +149,13 @@ class TrajetController {
     
     }
 
+    /**
+     * Modifie le trajet dans la BDD
+     * 
+     * Vérifie que l'utilisateur est connecté et qu'il est le conducteur du trajet
+     * 
+     * @return void
+     */
     public function update() {
 
         session_start();

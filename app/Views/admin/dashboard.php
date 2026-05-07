@@ -11,6 +11,12 @@
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
 <div class="container mt-5">
+    
+    <?php
+    $users = $users ?? [];
+    $agences = $agences ?? [];
+    $trajets = $trajets ?? [];
+    ?>
 
     <h2>Dashboard Admin</h2>
 
@@ -22,11 +28,12 @@
             <th>Email</th>
             <th>Rôle</th>
         </tr>
+
         <?php foreach ($users as $u): ?>
             <tr>
-                <td><?= $u['prenom'] ?> <?= $u['nom'] ?></td>
-                <td><?= $u['email'] ?></td>
-                <td><?= $u['role'] ?></td>
+                <td><?= htmlspecialchars($u['prenom']) ?> <?= htmlspecialchars($u['nom']) ?></td>
+                <td><?= htmlspecialchars($u['email']) ?></td>
+                <td><?= htmlspecialchars($u['role']) ?></td>
             </tr>
         <?php endforeach; ?>
     </table>
