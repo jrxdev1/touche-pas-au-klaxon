@@ -203,7 +203,7 @@ class TrajetController {
             'places' => $places
         ]);
     
-        $_SESSION['flash'] = "Trajet modifié avec succès";
+        $_SESSION['flash'] = "Le trajet a été modifié";
         header('Location: /touche_pas_au_klaxon/public/');
         exit;
     }

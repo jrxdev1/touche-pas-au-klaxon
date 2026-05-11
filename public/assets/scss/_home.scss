@@ -1,0 +1,43 @@
+@use 'variables';
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+
+    tr {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    th {
+        background-color: variables.$fourth-color;
+        color: white;
+        vertical-align: middle;
+    }
+}
+
+.modal-footer{
+    button{
+        background-color: variables.$fourth-color;
+        opacity: 50%;
+        color: white;
+        border-radius: 10px;
+    }
+    
+}
+
+.actions{
+    img{
+        width: 18px;
+    }
+    .red{
+        background-color: variables.$fifth-color;
+        }
+    .green{
+        background-color: variables.$sixth-color;
+    }
+    .blue{
+        background-color: variables.$secondary-color;
+    }
+}

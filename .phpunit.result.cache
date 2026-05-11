@@ -1,0 +1,1 @@
+{"version":2,"defects":{"UserTest::testFindByEmail":7},"times":{"DatabaseTest::testDatabaseConnection":0.011,"AgenceTest::testGetAllReturnsArray":0.025,"TrajetTest::testGetTrajetsDisponiblesReturnsArray":0.018,"UserTest::testFindByEmail":0.016}}
