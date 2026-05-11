@@ -1,0 +1,14 @@
+@use 'variables';
+
+.login {
+
+    button {
+        background-color: variables.$fourth-color;
+        color: white;
+    }
+    button:hover{
+    background-color: variables.$tertiary-color;
+    color: white;
+    }
+
+}

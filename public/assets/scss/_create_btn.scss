@@ -1,0 +1,13 @@
+@use 'variables';
+
+.create-btn{
+    background-color: variables.$fourth-color;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.create-btn:hover{
+    background-color: variables.$sixth-color;
+    color: white;
+}

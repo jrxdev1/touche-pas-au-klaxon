@@ -1,0 +1,24 @@
+@use 'variables';
+
+nav{
+    background-color: variables.$primary-color;
+
+    a{
+        color: variables.$fourth-color;
+        text-decoration: none;
+        font-size: 1.2rem;
+
+    }
+    
+    .btn {
+        background-color: variables.$fourth-color;
+        color: white;
+        border: none;
+    }
+
+    .btn:hover{
+    background-color: variables.$tertiary-color;
+    color: white;
+    }
+
+}

@@ -2,8 +2,9 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Accueil - Touche pas au klaxon</title>
+    <title>Créer un trajet</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/touche_pas_au_klaxon/public/assets/css/main.css">
 </head>
 <body>
     <?php require __DIR__ . '/partials/header.php'; ?>
@@ -77,7 +78,7 @@
                 <input type="text" class="form-control" value="<?= htmlspecialchars($user['telephone']) ?>" disabled>
             </div>
         </div>
-        <button class="btn btn-primary">Créer</button>
+        <button class="btn create-btn">Créer</button>
     </form>
 </div>
     <?php require __DIR__ . '/partials/footer.php'; ?>

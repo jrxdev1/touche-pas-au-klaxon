@@ -6,31 +6,6 @@ require_once __DIR__ . '/../Models/User.php';
 
 class AdminController {
 
-    /**
-     * Affiche le tableau de bord utilisateur
-     * 
-     * Vérifie que l'utilisateur connecté soit l'admin
-     * 
-     * @return void
-     */
-    public function dashboard() {
-
-        session_start();
-
-        if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
-            die('Accès interdit');
-        }
-
-        $userModel = new User();
-        $agenceModel = new Agence();
-        $trajetModel = new Trajet();
-        
-        $users = $userModel->getAll();
-        $agences = $agenceModel->getAll();
-        $trajets = $trajetModel->getAll();
-
-        require __DIR__ . '/../Views/admin/dashboard.php';
-    }
 
     /**
      * Affiche la liste des utilisateurs (admin uniquement)
@@ -131,7 +106,7 @@ class AdminController {
         $agenceModel = new Agence();
         $agenceModel->create($nom);
 
-        header('Location: /touche_pas_au_klaxon/public/admin');
+        header('Location: /touche_pas_au_klaxon/public');
     }
 
     /**
@@ -178,7 +153,7 @@ class AdminController {
         $agenceModel = new Agence();
         $agenceModel->update($id, $nom);
 
-        header('Location: /touche_pas_au_klaxon/public/admin');
+        header('Location: /touche_pas_au_klaxon/public');
     }
 
     /**
@@ -201,7 +176,7 @@ class AdminController {
         $agenceModel = new Agence();
         $agenceModel->delete($id);
 
-        header('Location: /touche_pas_au_klaxon/public/admin');
+        header('Location: /touche_pas_au_klaxon/public');
     }
 }
 

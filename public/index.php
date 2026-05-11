@@ -52,10 +52,6 @@ elseif ($uri === '/touche_pas_au_klaxon/public/update-trajet' && $_SERVER['REQUE
     (new TrajetController())->update();
 }
 
-elseif ($uri === '/touche_pas_au_klaxon/public/admin') {
-    (new AdminController())->dashboard();
-}
-
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/users') {
     (new AdminController())->users();
 }

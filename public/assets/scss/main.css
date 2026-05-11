@@ -1,0 +1,40 @@
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table tr {
+  text-align: center;
+  vertical-align: middle;
+}
+.table th {
+  background-color: #384050;
+  color: white;
+  vertical-align: middle;
+}
+
+nav {
+  background-color: #f1f8fc;
+}
+nav a {
+  color: #384050;
+}
+nav .btn {
+  background-color: #384050;
+  color: white;
+  border: none;
+}
+
+footer {
+  background-color: #f1f8fc;
+}
+footer div {
+  text-align: center;
+  color: green;
+  margin-left: 60px;
+}
+
+.login button {
+  background-color: #384050;
+  color: white;
+}/*# sourceMappingURL=main.css.map */

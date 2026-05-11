@@ -1,0 +1,88 @@
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table tr {
+  text-align: center;
+  vertical-align: middle;
+}
+.table th {
+  background-color: #384050;
+  color: white;
+  vertical-align: middle;
+}
+
+.modal-footer button {
+  background-color: #384050;
+  opacity: 50%;
+  color: white;
+  border-radius: 10px;
+}
+
+.actions img {
+  width: 18px;
+}
+.actions .red {
+  background-color: #cd2c2e;
+}
+.actions .green {
+  background-color: #82b864;
+}
+.actions .blue {
+  background-color: #0074c7;
+}
+
+nav {
+  background-color: #f1f8fc;
+}
+nav a {
+  color: #384050;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+nav .btn {
+  background-color: #384050;
+  color: white;
+  border: none;
+}
+nav .btn:hover {
+  background-color: #00497c;
+  color: white;
+}
+
+footer {
+  background-color: #f1f8fc;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 15px;
+}
+footer div {
+  color: #384050;
+}
+
+.create-btn {
+  background-color: #384050;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+.create-btn:hover {
+  background-color: #82b864;
+  color: white;
+}
+
+.login button {
+  background-color: #384050;
+  color: white;
+}
+.login button:hover {
+  background-color: #00497c;
+  color: white;
+}
+
+/*# sourceMappingURL=main.css.map */
