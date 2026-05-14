@@ -4,6 +4,8 @@ require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../config/bootstrap.php';
 
 class User {
+
+//PDO fait le lien entre PHP et MySQL, envoie des requetes QSL, récupère des résultats SQL.
     private PDO $pdo;
 
     public function __construct()

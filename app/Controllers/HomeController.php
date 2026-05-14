@@ -15,6 +15,7 @@ class HomeController {
         $trajetModel = new Trajet ();
         $trajets = $trajetModel->getTrajetsDisponibles();
     
+        //Charger la vue
         require __DIR__ . '/../Views/home.php';
     }
 }

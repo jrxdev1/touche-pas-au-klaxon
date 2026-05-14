@@ -33,55 +33,68 @@ elseif ($uri === '/touche_pas_au_klaxon/public/logout') {
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/create-trajet') {
-    (new TrajetController())->createForm();
+    $controller = new TrajetController();
+    $controller->createForm();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/create-trajet-post' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new TrajetController())->store();
+    $controller = new TrajetController();
+    $controller->store();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/delete-trajet' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new TrajetController())->delete();
+    $controller = new TrajetController();
+    $controller->delete();
 }
 
 elseif (str_starts_with($uri,'/touche_pas_au_klaxon/public/edit-trajet')) {
-    (new TrajetController())->editForm();
+    $controller = new TrajetController();
+    $controller->editForm();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/update-trajet' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new TrajetController())->update();
+    $controller = new TrajetController();
+    $controller->update();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/users') {
-    (new AdminController())->users();
+    $controller = new AdminController();
+    $controller->users();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agences') {
-    (new AdminController())->agences();
+    $controller = new AdminController();
+    $controller->agences();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/trajets') {
-    (new AdminController())->trajets();
+    $controller = new AdminController();
+    $controller->trajets();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agence-create') {
-    (new AdminController())->createAgenceForm();
+    $controller = new AdminController();
+    $controller->createAgenceForm();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agence-store' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new AdminController())->storeAgence();
+    $controller = new AdminController();
+    $controller->storeAgence();
 }
 
 elseif (str_starts_with($uri,'/touche_pas_au_klaxon/public/admin/agence-edit')) {
-    (new AdminController())->editAgenceForm();
+    $controller = new AdminController();
+    $controller->editAgenceForm();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agence-update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new AdminController())->updateAgence();
+    $controller = new AdminController();
+    $controller->updateAgence();
 }
 
 elseif ($uri === '/touche_pas_au_klaxon/public/admin/agence-delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    (new AdminController())->deleteAgence();
+    $controller = new AdminController();
+    $controller->deleteAgence();
 }
 
 ?>
