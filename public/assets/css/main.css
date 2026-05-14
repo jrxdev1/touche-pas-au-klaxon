@@ -51,17 +51,24 @@ nav .btn:hover {
   color: white;
 }
 
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
 footer {
   background-color: #f1f8fc;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  padding: 20px;
+  margin-top: 20px;
   text-align: center;
-  padding: 15px;
-}
-footer div {
-  color: #384050;
 }
 
 .create-btn {
@@ -83,6 +90,10 @@ footer div {
 .login button:hover {
   background-color: #00497c;
   color: white;
+}
+
+label {
+  margin-bottom: 5px;
 }
 
 /*# sourceMappingURL=main.css.map */

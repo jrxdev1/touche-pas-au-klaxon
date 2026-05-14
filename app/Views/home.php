@@ -20,7 +20,7 @@
     
     <?php $trajets = $trajets ?? []; ?>
 
-    <table class="table table-bordered table-hover align-middle">
+    <table class="table table-bordered table-striped align-middle">
     
         <thead>
             <tr>
@@ -71,9 +71,11 @@
                         </button>
 
                         <!--Bouton modifier-->
-                        <a href="/touche_pas_au_klaxon/public/edit-trajet?id=<?= $trajet['id'] ?>" class="btn btn-sm green">
-                            <img src="/touche_pas_au_klaxon/public/assets/img/edit.png" alt="Modifier">
-                        </a>
+                        <?php if (isset($_SESSION['user']) && $_SESSION['user']['id'] == $trajet['conducteur_id']): ?>
+                            <a href="/touche_pas_au_klaxon/public/edit-trajet?id=<?= $trajet['id'] ?>" class="btn btn-sm green">
+                                <img src="/touche_pas_au_klaxon/public/assets/img/edit.png" alt="Modifier">
+                            </a>
+                        <?php endif; ?>
 
                         <!--Bouton supprimer-->
                         <?php if (isset($_SESSION['user']) && $_SESSION['user']['id'] == $trajet['conducteur_id']): ?>
@@ -90,6 +92,7 @@
                     <?php endif; ?>
                 </tr>
 
+                <!--Fenêtre avec les détails du conducteur-->
                 <div class="modal fade" id="modal<?= $trajet['id'] ?>" tabindex="-1">
                     <div class="modal-dialog modal-dialog-centered modal-lg">
                         <div class="modal-content">

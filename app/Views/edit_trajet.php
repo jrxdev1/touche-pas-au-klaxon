@@ -23,7 +23,7 @@
 
         <!-- Départ -->
         <div class="mb-3">
-        <label for="">Agence de départ :</label>
+        <label for="">Agence de départ</label>
         <select name="depart" class="form-control" required>
             <?php foreach ($agences as $agence): ?>
                 <option value="<?= $agence['id'] ?>"
@@ -36,7 +36,7 @@
 
         <!-- Arrivée -->
         <div class="mb-3">
-        <label for="">Agence d'arrivée :</label>
+        <label for="">Agence d'arrivée</label>
         <select name="arrivee" class="form-control" required>
             <?php foreach ($agences as $agence): ?>
                 <option value="<?= $agence['id'] ?>"
@@ -47,17 +47,23 @@
         </select>
         </div>
 
+        <!--Date de départ-->
         <div class="mb-3">
+            <label for="">Date et heure de départ</label>
             <input type="datetime-local" name="date_depart" class="form-control"
                 value="<?= date('Y-m-d\TH:i', strtotime($trajet['date_depart'])) ?>">
         </div>
 
+        <!--Date de d'arrivée-->
         <div class="mb-3">
+            <label for="">Date et heure d'arrivée</label>
             <input type="datetime-local" name="date_arrivee" class="form-control"
                 value="<?= date('Y-m-d\TH:i', strtotime($trajet['date_arrivee'])) ?>">
         </div>
 
+        <!--Places disponibles-->
         <div class="mb-3">
+            <label for="">Nombre de places disponibles</label>
             <input type="number" name="places" class="form-control" value="<?= $trajet['places_totales'] ?>">
         </div>
 

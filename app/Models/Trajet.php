@@ -4,6 +4,8 @@ require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../config/bootstrap.php';
 
 class Trajet {
+
+//PDO fait le lien entre PHP et MySQL, envoie des requetes QSL, récupère des résultats SQL.
     private PDO $pdo;
 
     public function __construct()
@@ -19,8 +21,11 @@ class Trajet {
 
     public function getTrajetsDisponibles()
     {
+        //Stocker la requête SQL dans une variable
+        //On crée 2 alias pour utiliser nom_ville pour les départs et les arrivées
+        //On créé un raccourci t pour trajets, u pour users, a1 et a2 pour agences
         $sql = "SELECT t.*, 
-                   a1.nom_ville AS depart, 
+                   a1.nom_ville AS depart,
                    a2.nom_ville AS arrivee,
                    u.nom,
                    u.prenom,
@@ -35,6 +40,8 @@ class Trajet {
             ORDER BY t.date_depart ASC";
 
         $stmt = $this->pdo->query($sql);
+
+        //Retourner tous les résultats (tous les trajets disponibles)
         return $stmt->fetchAll();
     }
 
@@ -51,6 +58,7 @@ class Trajet {
 
         $stmt = $this->pdo->prepare($sql);
 
+        //On remplace les :depart, :arrivee, etc. par les vraies valeurs
         return $stmt->execute([
             'depart' => $data['depart'],
             'arrivee' => $data['arrivee'],
@@ -71,6 +79,7 @@ class Trajet {
         $stmt = $this->pdo->prepare("SELECT * FROM trajets WHERE id = :id");
         $stmt->execute(['id' => $id]);
 
+        //Retourner le trajet à l'aide de son ID
         return $stmt->fetch();
     }
 

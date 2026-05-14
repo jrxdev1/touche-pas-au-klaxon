@@ -7,7 +7,7 @@ $user = $_SESSION['user'] ?? null;
 
 ?>
 
-<nav class="navbar navbar-expand-lg px-3">
+<nav class="navbar navbar-expand-lg px-3 py-4">
 
     <a href="/touche_pas_au_klaxon/public/">
         Touche pas au klaxon
@@ -16,22 +16,22 @@ $user = $_SESSION['user'] ?? null;
     <div class="ms-auto d-flex align-items-center gap-3">
 
         <?php if ($user && $user['role'] === 'admin'): ?>
-            <a href="/touche_pas_au_klaxon/public/admin/users" class="btn btn-sm">
+            <a href="/touche_pas_au_klaxon/public/admin/users" class="btn">
                 Utilisateurs
             </a>
 
-            <a href="/touche_pas_au_klaxon/public/admin/agences" class="btn btn-sm">
+            <a href="/touche_pas_au_klaxon/public/admin/agences" class="btn">
                 Agences
             </a>
 
-            <a href="/touche_pas_au_klaxon/public/admin/trajets" class="btn btn-sm">
+            <a href="/touche_pas_au_klaxon/public/admin/trajets" class="btn">
                 Trajets
             </a>
         <?php endif; ?>
         <?php if (is_array($user)): ?>
         
             <?php if ($user && $user['role'] === 'user'): ?>
-                <a href="/touche_pas_au_klaxon/public/create-trajet" class="btn btn-sm">
+                <a href="/touche_pas_au_klaxon/public/create-trajet" class="btn">
                 Créer un trajet
                 </a>
             <?php endif; ?>
@@ -40,13 +40,13 @@ $user = $_SESSION['user'] ?? null;
                 Bonjour <?= htmlspecialchars($user['prenom']) ?> <?= htmlspecialchars($user['nom']) ?>
             </span>
 
-            <a href="/touche_pas_au_klaxon/public/logout" class="btn btn-sm">
+            <a href="/touche_pas_au_klaxon/public/logout" class="btn">
                 Déconnexion
             </a>
 
         <?php else: ?>
 
-            <a href="/touche_pas_au_klaxon/public/login" class="btn btn-sm">
+            <a href="/touche_pas_au_klaxon/public/login" class="btn">
                 Connexion
             </a>
 

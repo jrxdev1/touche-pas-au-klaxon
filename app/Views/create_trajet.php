@@ -45,12 +45,12 @@
 
         <!-- Dates -->
         <div class="mb-3">
-            <label>Date départ</label>
+            <label>Date et heure de départ</label>
             <input type="datetime-local" name="date_depart" class="form-control" required>
         </div>
 
         <div class="mb-3">
-            <label>Date arrivée</label>
+            <label>Date et heure d'arrivée</label>
             <input type="datetime-local" name="date_arrivee" class="form-control" required>
         </div>
 

@@ -4,6 +4,9 @@ require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../config/bootstrap.php';
 
 class Agence {
+
+//PDO fait le lien entre PHP et MySQL, envoie des requetes QSL, récupère des résultats SQL.
+//$this->pdo c'est pour effectuer la connexion avec la BDD
     private PDO $pdo;
 
     public function __construct()
@@ -28,10 +31,16 @@ class Agence {
      * @param string $nom Nom de l'agence
      * @return bool : Retourne "true" si ajout réussi
      */
+    //
     public function create($nom)
     {
+        //On ajoute une ligne dans la table "agences" et on rempli la colonne "nom_ville"
+        //La valeur enregistrée sera injecté dans :nom et devient $nom au execute. 
         $stmt = $this->pdo->prepare("INSERT INTO agences (nom_ville) VALUES (:nom)");
+        //si $nom est "Chambery" alors 'nom' => $nom devient 'nom' => 'Chambery'
         return $stmt->execute(['nom' => $nom]);
+
+        //La valeur qui est enregistrée par l'admin est stockée dans $nom et :nom recevra la valeur qui est contenue dans $nom
     }
 
     /**
@@ -43,6 +52,7 @@ class Agence {
     public function findById($id)
     {
         $stmt = $this->pdo->prepare("SELECT * FROM agences WHERE id = :id");
+        //ON execute la requete avec les vraies valeurs
         $stmt->execute(['id' => $id]);
         return $stmt->fetch();
     }

@@ -12,18 +12,25 @@ class TrajetController {
      * 
      * @return void
      */
+
+    //déclaration d'une méthode
     public function createForm()
     {
         session_start();
 
+        //vérification de la connexion
         if (!isset($_SESSION['user'])) {
+            //redirection de l'utilisateur par la page login
             header('Location: /touche_pas_au_klaxon/public/login');
             exit;
         }
-
+        //Création d'une instance au modèle Agence
         $agenceModel = new Agence();
+        //Récupération des agences -> Appelle la méthode getAll de l'objet $agencesModel
+        //Le résultat stocké de cette appel sera $agences
         $agences = $agenceModel->getAll();
 
+        //Charger la vue
         require __DIR__ . '/../Views/create_trajet.php';
     }
 
@@ -43,17 +50,18 @@ class TrajetController {
             exit;
         }
 
+        //On récupère l'identité de l'utilisateur connecté
         $user = $_SESSION['user'];
 
+        //Récupérer les données inscrites dans le formulaire (avec POST)
+        // $depart deviendra ce que l'utilisateur va indiquer dans 
         $depart = $_POST['depart'] ?? null;
         $arrivee = $_POST['arrivee'] ?? null;
         $date_depart = $_POST['date_depart'] ?? null;
         $date_arrivee = $_POST['date_arrivee'] ?? null;
         $places = $_POST['places'] ?? null;
 
-        $date_depart = str_replace('T', ' ', $date_depart) . ':00';
-        $date_arrivee = str_replace('T', ' ', $date_arrivee) . ':00';
-    
+        //Vérification cohérence des dates de départ et d'arrivée
         if ($depart == $arrivee) {
             die("Départ et arrivée identiques interdits");
         }
@@ -61,9 +69,12 @@ class TrajetController {
         if ($date_arrivee <= $date_depart) {
             die("Dates incohérentes");
         }
-    
+
+        //Création d'une instance au modèle Trajet
         $trajetModel = new Trajet();
 
+        //Création du trajet -> Appelle la méthode createTrajet pour insérer dans la BDD les infos
+        //
         $trajetModel->createTrajet([
             'depart' => $depart,
             'arrivee' => $arrivee,
@@ -73,6 +84,7 @@ class TrajetController {
             'user_id' => $user['id']
         ]);
     
+        //Message flash
         $_SESSION['flash'] = "Trajet créé avec succès";
         header('Location: /touche_pas_au_klaxon/public/');
         exit;
