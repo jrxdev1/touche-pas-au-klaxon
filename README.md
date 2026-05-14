@@ -10,14 +10,14 @@ Projet réalisé avec un backend PHP qui interroge une base de donnée MySQL et 
 - Connexion sécurisée à son compte
 - Création de trajets
 - Modification et suppression de ses trajets
-- Consulation des trajets disponibles
+- Consultation des trajets disponibles
+- Consultation des détails d'un trajet et de son conducteur via une fenêtre modale Bootstrap
 
 ### Admin :
 - Connexion sécurisée à son compte admin
-- A accès à un dashboard spécial admin
-- Gère les utilsateurs
-- A accès la liste des agences et peut en créer, les modifier ou les supprimer.
-- Voit la liste des trajets
+- Gère les utilisateurs
+- A accès à la liste des agences et peut en créer, les modifier ou les supprimer
+- Voit la liste des trajets et peut les supprimer
 
 ## Architecture en MVC
 - `app/Models` → accès base de données
@@ -52,11 +52,26 @@ Relations :
 1. Placer le dossier du projet dans `xampp/htdocs`
 2. Lancer **Apache** + **MySQL** (XAMPP)
 3. Importer `schema.sql` puis `data.sql` dans [phpmyadmin](http://localhost/phpmyadmin/)
-4. Acceder à : http://localhost/touche_pas_au_klaxon/public/
+4. Accéder à : http://localhost/touche_pas_au_klaxon/public/
 
 
 ## Technologies utilisées
 - [Bootstrap](https://getbootstrap.com/)
 - [Sass](https://sass-lang.com/)
-- [phpunit] pour les tests
+- [PHPUnit](https://phpunit.de/) pour les tests
+- [PHPStan](https://phpstan.org/) pour l'analyse des bugs dans le code
 
+
+## Tests
+
+### Lancer les tests avec PHPUnit :
+
+```bash
+vendor/bin/phpunit tests
+```
+
+### Analyser le code avec PHPStan :
+
+```bash
+vendor/bin/phpstan analyse app --level=3
+```
